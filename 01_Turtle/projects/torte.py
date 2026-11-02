@@ -1,7 +1,5 @@
 from turtle import Turtle
 
-from turtle import Turtle
-
 
 def main():
     sophia = Turtle()

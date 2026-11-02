@@ -1,11 +1,12 @@
 # Funktion mit einer Rückgabe
 def mal_drei(x):
-    return x * 3
+    "bla"
 
-print(mal_drei(5))
+print(mal_drei(-3))
 
 
 # Jede Funktion in Python gibt einen Wert zurück.
-r = print("Hello World!")
-print(r)
-print(type(r))
+# r = print("Hello World!")
+# print(r)
+# print(type(r))
+

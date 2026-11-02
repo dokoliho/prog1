@@ -1,10 +1,12 @@
-import math
+
 from turtle import Turtle
+
 
 def main():
     sophia = Turtle()
-    draw_santas_house(sophia, 200)
+    draw_santas_house(sophia,150)
     sophia.screen.mainloop()
+
 
 def draw_santas_house(turtle, length):
     turtle.left(90)
