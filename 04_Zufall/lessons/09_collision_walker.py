@@ -31,7 +31,7 @@ def init_game():
     global clock
     random.seed()
     rect_green = pygame.Rect((random.randint(0, WIDTH // 2 - SIZE_GREEN),
-                              random.randint(0, HEIGHT // 2) - SIZE_GREEN),
+                              random.randint(0, HEIGHT // 2 - SIZE_GREEN)),
                              (SIZE_GREEN, SIZE_GREEN))
     movement_green = [0, 0]
     rect_blue = pygame.Rect((WIDTH // 2 + random.randint(0, WIDTH // 2),
@@ -84,18 +84,19 @@ def update_game():
     return True
 
 
-def update_rect(movement, rect):
-    rect.x = (rect.x + movement[0] * SPEED) % WIDTH
-    rect.y = (rect.y + movement[1] * SPEED) % HEIGHT
-    return rect
-
-
 def update_movement(movement):
     if random.randint(0, 100) < 10:
         movement[0] = random.randint(-1, 1)
     if random.randint(0, 100) < 5:
         movement[1] = random.randint(-1, 1)
     return movement
+
+
+def update_rect(movement, rect):
+    rect.x = (rect.x + movement[0] * SPEED) % WIDTH
+    rect.y = (rect.y + movement[1] * SPEED) % HEIGHT
+    return rect
+
 
 # Zeichnen des Spiels
 def draw_game(screen):

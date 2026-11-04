@@ -62,17 +62,8 @@ def event_handling():
 # Aktualisierung des Spiels
 def update_game():
     update_cell_position()
-    update_cell_size()
+    eat_pellets()
     return True
-
-
-def update_cell_size():
-    global cell, pellets
-    new_pellets = [pellet for pellet in pellets
-                   if not test_circle_collision(cell[0], cell[1], cell[2],
-                                                pellet[0], pellet[1], PELLET_RADIUS)]
-    cell = (cell[0], cell[1], cell[2] + len(pellets) - len(new_pellets))
-    pellets = new_pellets
 
 
 def update_cell_position():
@@ -88,8 +79,17 @@ def update_cell_position():
         cell = ((cell[0] + SPEED) % WIDTH, cell[1], cell[2])
 
 
-def test_circle_collision(c1x, c1y, c1r, c2x, c2y, c2r):
-    return (c1x - c2x) ** 2 + (c1y - c2y) ** 2 <= (c1r + c2r) ** 2
+def eat_pellets():
+    global cell, pellets
+    new_pellets = [pellet for pellet in pellets
+                   if not is_circle_collision(cell[0], cell[1], cell[2],
+                                              pellet[0], pellet[1], PELLET_RADIUS)]
+    cell = (cell[0], cell[1], cell[2] + len(pellets) - len(new_pellets))
+    pellets = new_pellets
+
+
+def is_circle_collision(x1, y1, radius1, x2, y2, radius2):
+    return (x1 - x2) ** 2 + (y1 - y2) ** 2 <= (radius1 + radius2) ** 2
 
 
 # Zeichnen des Spiels

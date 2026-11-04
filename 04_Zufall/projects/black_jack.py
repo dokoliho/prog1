@@ -1,16 +1,16 @@
 import random
 
-COINS = 100
+START_COINS = 100
 SUITS = ['Kreuz', 'Pik', 'Herz', 'Karo']
 RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'Bube', 'Dame', 'König', 'Ass']
 
 def main():
     random.seed()
-    coins = COINS
+    coins = START_COINS
     while is_another_round_wanted(coins):
         coins -= 1
-        init_game()
-        if is_game_won():
+        init_round()
+        if is_round_won():
             coins += 2
 
 
@@ -18,11 +18,11 @@ def is_another_round_wanted(coins):
     print(f"Sie besitzen {coins} Münzen.")
     if coins <= 0:
         return False
-    repeat = input("Möchten Sie noch eine Runde spielen? (j/n)")
-    return repeat.lower() == "j"
+    answer = input("Möchten Sie noch eine Runde spielen? (j/n)")
+    return answer.lower() == "j"
 
 
-def init_game():
+def init_round():
     global hand
     create_deck()
     hand = []
@@ -46,7 +46,7 @@ def pick_card():
     return card
 
 
-def is_game_won():
+def is_round_won():
     global hand
     player_picks_cards()
     player_result = hand_value()
@@ -92,8 +92,8 @@ def offer_card():
     return False
 
 
-def computer_picks_cards(treshold):
-    while hand_value() <= treshold:
+def computer_picks_cards(threshold):
+    while hand_value() <= threshold:
         card = pick_card()
         print(f"Der Computer zieht {card_as_string(card)} ")
 

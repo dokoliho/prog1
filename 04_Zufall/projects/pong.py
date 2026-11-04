@@ -20,6 +20,7 @@ LEFT_KEY_UP = pygame.K_w
 LEFT_KEY_DOWN = pygame.K_s
 RIGHT_KEY_UP = pygame.K_UP
 RIGHT_KEY_DOWN = pygame.K_DOWN
+PAD_MARGIN = 10
 
 # Hauptfunktion mit Standardstruktur eines Pygame
 def main():
@@ -32,8 +33,8 @@ def main():
 def init_game():
     global left_pad, right_pad, ball, clock, left_score, right_score, font
     random.seed()
-    left_pad = (10, HEIGHT // 2)
-    right_pad = (WIDTH - 10 -PAD_SIZE[0], HEIGHT // 2)
+    left_pad = (PAD_MARGIN, HEIGHT // 2)
+    right_pad = (WIDTH - PAD_MARGIN - PAD_SIZE[0], HEIGHT // 2)
     new_ball()
     left_score = 0
     right_score = 0
@@ -45,11 +46,11 @@ def init_game():
 
 def new_ball():
     global ball
-    direction1 = random.choice(DIRECTIONS)
-    direction2 = random.choice(DIRECTIONS)
+    x_direction = random.choice(DIRECTIONS)
+    y_direction = random.choice(DIRECTIONS)
     ball = (WIDTH // 2, HEIGHT // 2,
-            random.randint(MIN_BALL_SPEED, MAX_BALL_SPEED) * direction1,
-            random.randint(MIN_BALL_SPEED, MAX_BALL_SPEED) * direction2)
+            random.randint(MIN_BALL_SPEED, MAX_BALL_SPEED) * x_direction,
+            random.randint(MIN_BALL_SPEED, MAX_BALL_SPEED) * y_direction)
 
 
 # Game-Loop
@@ -78,12 +79,12 @@ def event_handling():
 
 # Aktualisierung des Spiels
 def update_game():
-    update_ball_position()
+    update_ball()
     update_pad_positions()
     return True
 
 
-def update_ball_position():
+def update_ball():
     global ball, left_score, right_score
 
     ball = (ball[0] + ball[2], ball[1] + ball[3], ball[2], ball[3])

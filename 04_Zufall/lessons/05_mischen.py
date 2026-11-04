@@ -1,15 +1,22 @@
 import random
 
-suits = ["Kreuz", "Pik", "Herz", "Karo"]
-ranks = ["7", "8", "9", "10", "Bube", "Dame", "König", "Ass"]
+SUITS = ["Kreuz", "Pik", "Herz", "Karo"]
+RANKS = ["7", "8", "9", "10", "Bube", "Dame", "König", "Ass"]
 
-deck = []
 
-for suit in suits:
-    for rank in ranks:
-        deck.append(f"{suit} {rank}")
+def main():
+    random.seed()
+    deck = create_deck()
+    random.shuffle(deck)
+    print(deck)
 
-random.seed()
-random.shuffle(deck)
 
-print(deck)
+def create_deck():
+    deck = []
+    for suit in SUITS:
+        for rank in RANKS:
+            deck.append(f"{suit} {rank}")
+    return deck
+
+
+main()
