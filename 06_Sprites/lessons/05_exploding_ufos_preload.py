@@ -24,7 +24,7 @@ class Spaceship(ImageParticle):
         self.alive = True
         self.set_target_size((74, 59))
         self.read_image("spaceship.png")
-        self.position = (x, y-self._image.get_height() // 2)
+        self.position = (x, y-self._surface.get_height() // 2)
 
     def is_alive_after_update(self, dt):
         self.update(dt)
@@ -64,7 +64,7 @@ class Bullet(FadingParticle):
             rect1 = pygame.Rect(0, 0, self._surface.get_width(), self._surface.get_height())
             rect1.center = self.position
             for ufo in game.ufos:
-                rect2 = pygame.Rect(0, 0, ufo._image.get_width(), ufo._image.get_height())
+                rect2 = pygame.Rect(0, 0, ufo._surface.get_width(), ufo._surface.get_height())
                 rect2.center = ufo.position
                 if rect1.colliderect(rect2):
                     ufo.alive = False

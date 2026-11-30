@@ -74,6 +74,8 @@ def new_star():
 # Der Vektor wird auf die Länge 1 normiert
 def normalize(vector):
     length = math.sqrt(vector[0] ** 2 + vector[1] ** 2)
+    if length == 0:
+        return (0, 0)
     return (vector[0] / length, vector[1] / length)
 
 

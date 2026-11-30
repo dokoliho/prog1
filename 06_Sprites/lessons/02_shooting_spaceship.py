@@ -22,7 +22,7 @@ class Spaceship(ImageParticle):
         super().__init__(x, y)
         self.set_target_size((74, 59))
         self.read_image("spaceship.png")
-        self.position = (x, y-self._image.get_height() // 2)
+        self.position = (x, y-self._surface.get_height() // 2)
 
     def is_alive_after_update(self, dt):
         self.update(dt)

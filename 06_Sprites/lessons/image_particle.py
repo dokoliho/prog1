@@ -4,7 +4,6 @@ from fading_particle import FadingParticle
 class ImageParticle(FadingParticle):
     def __init__(self, x, y):
         super().__init__(x, y)
-        self._image = None
         self._target_size = None
 
     def set_target_size(self, target_size):
@@ -16,15 +15,7 @@ class ImageParticle(FadingParticle):
         image.set_colorkey(color)
         if self._target_size is not None:
             image = pygame.transform.scale(image, self._target_size)
-        self._image = image.convert_alpha()
-
-    def draw(self, screen):
-        if self._image is None:
-            return
-        self._image.set_alpha(self._alpha)
-        blit_position = (self.position[0] - self._image.get_width() / 2,
-                         self.position[1] - self._image.get_height() / 2)
-        screen.blit(self._image, blit_position)
+        self.set_surface(image.convert_alpha())
 
     def is_visible(self):
-        return super().is_visible() and self._image is not None
+        return super().is_visible() and self._surface is not None

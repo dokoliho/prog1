@@ -21,10 +21,10 @@ class Particle:
         self.position = (x, y)
         self.velocity = (0, 0)
         self.acceleration = (0, 0)
-        self.surface = None
+        self._surface = None
 
     def set_surface(self, surface):
-        self.surface = surface
+        self._surface = surface
 
     def apply_force(self, force):
         self.acceleration = (self.acceleration[0] + force[0], self.acceleration[1] + force[1])
@@ -35,10 +35,10 @@ class Particle:
         self.acceleration = (0, 0)
 
     def draw(self, screen):
-        if self.surface is not None:
-            blit_positon = (self.position[0] - self.surface.get_width()/2,
-                            self.position[1] - self.surface.get_height()/2)
-            screen.blit(self.surface, blit_positon)
+        if self._surface is not None:
+            blit_position = (self.position[0] - self._surface.get_width()/2,
+                            self.position[1] - self._surface.get_height()/2)
+            screen.blit(self._surface, blit_position)
 
 
 # Hauptfunktion mit Standardstruktur eines Pygame

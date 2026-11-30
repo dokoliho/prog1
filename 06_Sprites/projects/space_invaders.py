@@ -38,7 +38,7 @@ class Spaceship(ImageParticle):
         self.alive = True
         self.set_target_size(SHIP_SIZE)
         self.read_image(SHIP_IMAGE)
-        self.position = (x, y-self._image.get_height() // 2)
+        self.position = (x, y-self._surface.get_height() // 2)
 
     def is_alive_after_update(self, dt):
         self.update(dt)
@@ -86,7 +86,7 @@ class Bullet(FadingParticle):
             rect1 = pygame.Rect(0, 0, self._surface.get_width(), self._surface.get_height())
             rect1.center = self.position
             for ufo in game.ufos:
-                rect2 = pygame.Rect(0, 0, ufo._image.get_width(), ufo._image.get_height())
+                rect2 = pygame.Rect(0, 0, ufo._surface.get_width(), ufo._surface.get_height())
                 rect2.center = ufo.position
                 if rect1.colliderect(rect2) and ufo.alive:
                     ufo.alive = False
@@ -115,7 +115,7 @@ class Bomb(FadingParticle):
         if ship.alive:
             rect1 = pygame.Rect(0, 0, self._surface.get_width(), self._surface.get_height())
             rect1.center = self.position
-            rect2 = pygame.Rect(0, 0, ship._image.get_width(), ship._image.get_height())
+            rect2 = pygame.Rect(0, 0, ship._surface.get_width(), ship._surface.get_height())
             rect2.center = ship.position
             if rect1.colliderect(rect2):
                 ship.alive = False
@@ -211,7 +211,7 @@ class SpaceInvaders(Game):
         if not self.ship.alive and self.lifes > 0 and len(self.explosions) == 0:
             self.lifes -= 1
             self.ship.alive = True
-            self.ship.position = (WIDTH // 2, HEIGHT - self.ship._image.get_height() // 2)
+            self.ship.position = (WIDTH // 2, HEIGHT - self.ship._surface.get_height() // 2)
         if len(self.ufos) == 0:
             self.ufo_speed += 10
             self.bomb_drop_rate += 0.1
