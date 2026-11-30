@@ -1,23 +1,23 @@
 class Vehicle:
-    def __init__(self, brand, model, year, milage):
+    def __init__(self, brand, model, year, mileage):
         self.brand = brand
         self.model = model
         self.year = year
-        self.milage = milage
+        self.mileage = mileage
 
     def __str__(self):
-        return f"{self.brand} {self.model}, Baujahr: {self.year}, Kilometerstand: {self.milage} km"
+        return f"{self.brand} {self.model}, Baujahr: {self.year}, Kilometerstand: {self.mileage} km"
 
     def init_by_input(self):
         self.brand = input("Marke: ")
         self.model = input("Model: ")
         self.year = int(input("Baujahr: "))
-        self.milage = float(input("Kilometerstand (in km): "))
+        self.mileage = float(input("Kilometerstand (in km): "))
 
 
 class Car(Vehicle):
-    def __init__(self, brand=None, model=None, year=None, milage=None, num_doors=None):
-        super().__init__(brand, model, year, milage)
+    def __init__(self, brand=None, model=None, year=None, mileage=None, num_doors=None):
+        super().__init__(brand, model, year, mileage)
         self.num_doors = num_doors
 
     def __str__(self):
@@ -29,8 +29,8 @@ class Car(Vehicle):
 
 
 class Truck(Vehicle):
-    def __init__(self, brand=None, model=None, year=None, milage=None, load_capacity=None):
-        super().__init__(brand, model, year, milage)
+    def __init__(self, brand=None, model=None, year=None, mileage=None, load_capacity=None):
+        super().__init__(brand, model, year, mileage)
         self.load_capacity = load_capacity
 
     def __str__(self):
@@ -81,7 +81,7 @@ def show_fleet(fleet):
 def show_menu():
     print("\nFuhrparkverwaltung")
     print("1. Hinzufügen eines neuen Autos")
-    print("2. Himzufügen eines neuen LKW")
+    print("2. Hinzufügen eines neuen LKW")
     print("3. Anzeigen aller Fahrzeuge")
     print("4. Programm beenden")
     choice = input("Ihre Wahl: ")
