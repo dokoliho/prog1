@@ -89,14 +89,18 @@ def update_ball():
 
     ball = (ball[0] + ball[2], ball[1] + ball[3], ball[2], ball[3])
 
-    if ball[1] - BALL_RADIUS <= 0 or ball[1] + BALL_RADIUS >= HEIGHT:
+    # Abprallen nur, wenn sich der Ball auf Wand bzw. Schläger zubewegt.
+    # Sonst kehrt er bei Überlappung in jedem Durchlauf erneut um und "klebt".
+    if ball[1] - BALL_RADIUS <= 0 and ball[3] < 0:
+        ball = (ball[0], ball[1], ball[2], -ball[3])
+    if ball[1] + BALL_RADIUS >= HEIGHT and ball[3] > 0:
         ball = (ball[0], ball[1], ball[2], -ball[3])
 
-    if ball[0] <= left_pad[0] + PAD_SIZE[0]:
+    if ball[0] - BALL_RADIUS <= left_pad[0] + PAD_SIZE[0] and ball[2] < 0:
         if left_pad[1] - PAD_SIZE[1] // 2 <= ball[1] <= left_pad[1] + PAD_SIZE[1] // 2:
             ball = (ball[0], ball[1], -ball[2], ball[3])
 
-    if ball[0] >= right_pad[0] - PAD_SIZE[0]:
+    if ball[0] + BALL_RADIUS >= right_pad[0] and ball[2] > 0:
         if right_pad[1] - PAD_SIZE[1] // 2 <= ball[1] <= right_pad[1] + PAD_SIZE[1] // 2:
             ball = (ball[0], ball[1], -ball[2], ball[3])
 
@@ -128,7 +132,7 @@ def draw_game(screen):
     screen.fill(BLACK)
     pygame.draw.circle(screen, WHITE, (ball[0], ball[1]), BALL_RADIUS)
     pygame.draw.rect(screen, WHITE, (left_pad[0], left_pad[1] - PAD_SIZE[1] // 2, PAD_SIZE[0], PAD_SIZE[1]))
-    pygame.draw.rect(screen, WHITE, (right_pad[0] - PAD_SIZE[0], right_pad[1] - PAD_SIZE[1] // 2, PAD_SIZE[0], PAD_SIZE[1]))
+    pygame.draw.rect(screen, WHITE, (right_pad[0], right_pad[1] - PAD_SIZE[1] // 2, PAD_SIZE[0], PAD_SIZE[1]))
     draw_score(screen)
     pygame.display.flip()
 
