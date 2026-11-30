@@ -86,9 +86,7 @@ class Bullet(FadingParticle):
             rect1 = pygame.Rect(0, 0, self._surface.get_width(), self._surface.get_height())
             rect1.center = self.position
             for ufo in game.ufos:
-                rect2 = pygame.Rect(0, 0, ufo._surface.get_width(), ufo._surface.get_height())
-                rect2.center = ufo.position
-                if rect1.colliderect(rect2) and ufo.alive:
+                if rect1.colliderect(ufo.get_rect()) and ufo.alive:
                     ufo.alive = False
                     game.bonus_particles.append(Bonus(ufo.position[0], ufo.position[1]))
                     game.score += 100
@@ -115,9 +113,7 @@ class Bomb(FadingParticle):
         if ship.alive:
             rect1 = pygame.Rect(0, 0, self._surface.get_width(), self._surface.get_height())
             rect1.center = self.position
-            rect2 = pygame.Rect(0, 0, ship._surface.get_width(), ship._surface.get_height())
-            rect2.center = ship.position
-            if rect1.colliderect(rect2):
+            if rect1.colliderect(ship.get_rect()):
                 ship.alive = False
                 explosion = ExplosionSprite(ship.position[0], ship.position[1])
                 explosion.set_single_animation("explode", 30)
@@ -211,7 +207,7 @@ class SpaceInvaders(Game):
         if not self.ship.alive and self.lifes > 0 and len(self.explosions) == 0:
             self.lifes -= 1
             self.ship.alive = True
-            self.ship.position = (WIDTH // 2, HEIGHT - self.ship._surface.get_height() // 2)
+            self.ship.position = (WIDTH // 2, HEIGHT - self.ship.get_rect().height // 2)
         if len(self.ufos) == 0:
             self.ufo_speed += 10
             self.bomb_drop_rate += 0.1

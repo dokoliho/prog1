@@ -22,5 +22,12 @@ class ImageParticle(FadingParticle):
         image.set_colorkey(color)
         return image.convert_alpha()
 
+    def get_rect(self):
+        if self._surface is None:
+            return pygame.Rect(self.position, (0, 0))
+        rect = self._surface.get_rect()
+        rect.center = self.position
+        return rect
+
     def is_visible(self):
         return super().is_visible() and self._surface is not None

@@ -63,9 +63,7 @@ class Bullet(FadingParticle):
             rect1 = pygame.Rect(0, 0, self._surface.get_width(), self._surface.get_height())
             rect1.center = self.position
             for ufo in game.ufos:
-                rect2 = pygame.Rect(0, 0, ufo._surface.get_width(), ufo._surface.get_height())
-                rect2.center = ufo.position
-                if rect1.colliderect(rect2):
+                if rect1.colliderect(ufo.get_rect()):
                     ufo.alive = False
                     explosion = ExplosionSprite(ufo.position[0], ufo.position[1])
                     explosion.set_single_animation("explode", 30)
