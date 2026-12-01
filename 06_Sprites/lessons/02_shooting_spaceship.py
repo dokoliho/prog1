@@ -46,7 +46,7 @@ class Bullet(FadingParticle):
 
 
 
-class SpaceShip(Game):
+class ShootingSpaceship(Game):
     def init_game(self):
         super().init_game()
         width, height = self.size
@@ -84,5 +84,5 @@ class SpaceShip(Game):
 
 
 if __name__ == "__main__":
-    game = SpaceShip("Shooting Spaceship", size=SIZE)
+    game = ShootingSpaceship("Shooting Spaceship", size=SIZE)
     game.run()
