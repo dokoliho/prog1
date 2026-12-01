@@ -2,7 +2,7 @@ from time import perf_counter as pfc
 
 
 def read_puzzle(filename):
-    with open(filename) as file:
+    with open(filename, encoding="utf-8") as file:
         return [line.strip() for line in file]
 
 

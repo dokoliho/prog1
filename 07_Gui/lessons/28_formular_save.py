@@ -4,12 +4,6 @@ from app_window import AppWindow
 
 class GridApp(AppWindow):
 
-    def init_widgets(self, width, height, title):
-        super().__init__(width, height, title)
-        self.entry_name = None
-        self.entry_email = None
-        self.entry_phone = None
-
     def save_data(self):
         with open("data.txt", "a") as file:
             file.write(f"{self.entry_name.get()}, {self.entry_email.get()}, {self.entry_phone.get()}\n")
