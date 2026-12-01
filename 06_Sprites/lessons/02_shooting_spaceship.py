@@ -1,7 +1,4 @@
 import pygame
-import random
-
-from pygame.examples.moveit import HEIGHT
 
 from game import Game
 from image_particle import ImageParticle
@@ -31,18 +28,18 @@ class Spaceship(ImageParticle):
 
 
 class Bullet(FadingParticle):
-        def __init__(self, x, y):
-            super().__init__(x, y)
-            surface = pygame.Surface((BULLET_RADIUS*2, BULLET_RADIUS*2))
-            surface.fill(BLACK)
-            surface.set_colorkey(BLACK)
-            pygame.draw.circle(surface, YELLOW, (BULLET_RADIUS, BULLET_RADIUS), BULLET_RADIUS)
-            self.set_surface(surface.convert_alpha())
-            self.velocity = (0, BULLET_SPEED)
+    def __init__(self, x, y):
+        super().__init__(x, y)
+        surface = pygame.Surface((BULLET_RADIUS*2, BULLET_RADIUS*2))
+        surface.fill(BLACK)
+        surface.set_colorkey(BLACK)
+        pygame.draw.circle(surface, YELLOW, (BULLET_RADIUS, BULLET_RADIUS), BULLET_RADIUS)
+        self.set_surface(surface.convert_alpha())
+        self.velocity = (0, BULLET_SPEED)
 
-        def is_alive_after_update(self, dt):
-            self.update(dt)
-            return self.is_visible() and self.position[1] > 0
+    def is_alive_after_update(self, dt):
+        self.update(dt)
+        return self.is_visible() and self.position[1] > 0
 
 
 

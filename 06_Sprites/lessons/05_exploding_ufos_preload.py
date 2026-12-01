@@ -50,27 +50,27 @@ class Ufo(ImageParticle):
 
 
 class Bullet(FadingParticle):
-        def __init__(self, x, y):
-            super().__init__(x, y)
-            surface = pygame.Surface((BULLET_RADIUS*2, BULLET_RADIUS*2))
-            surface.fill(BLUE)
-            surface.set_colorkey(BLUE)
-            pygame.draw.circle(surface, YELLOW, (BULLET_RADIUS, BULLET_RADIUS), BULLET_RADIUS)
-            self.set_surface(surface.convert_alpha())
-            self.velocity = (0, BULLET_SPEED)
+    def __init__(self, x, y):
+        super().__init__(x, y)
+        surface = pygame.Surface((BULLET_RADIUS*2, BULLET_RADIUS*2))
+        surface.fill(BLUE)
+        surface.set_colorkey(BLUE)
+        pygame.draw.circle(surface, YELLOW, (BULLET_RADIUS, BULLET_RADIUS), BULLET_RADIUS)
+        self.set_surface(surface.convert_alpha())
+        self.velocity = (0, BULLET_SPEED)
 
-        def is_alive_after_update(self, dt, game):
-            self.update(dt)
-            rect1 = pygame.Rect(0, 0, self._surface.get_width(), self._surface.get_height())
-            rect1.center = self.position
-            for ufo in game.ufos:
-                if rect1.colliderect(ufo.get_rect()):
-                    ufo.alive = False
-                    explosion = ExplosionSprite(ufo.position[0], ufo.position[1])
-                    explosion.set_single_animation("explode", 30)
-                    game.explosions.append(explosion)
-                    return False
-            return self.is_visible() and self.position[1] > 0
+    def is_alive_after_update(self, dt, game):
+        self.update(dt)
+        rect1 = pygame.Rect(0, 0, self._surface.get_width(), self._surface.get_height())
+        rect1.center = self.position
+        for ufo in game.ufos:
+            if rect1.colliderect(ufo.get_rect()):
+                ufo.alive = False
+                explosion = ExplosionSprite(ufo.position[0], ufo.position[1])
+                explosion.set_single_animation("explode", 30)
+                game.explosions.append(explosion)
+                return False
+        return self.is_visible() and self.position[1] > 0
 
 
 class ExplosionSprite(Sprite):
