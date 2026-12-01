@@ -170,7 +170,7 @@ class SpaceInvaders(Game):
         self.bomb_drop_rate = BOMB_DROP_RATE
         self.create_ufos()
         self.score = 0
-        self.lifes = 3
+        self.lives = 3
         image = ImageParticle.load_image(SHIP_IMAGE)
         image = pygame.transform.scale(image, (SHIP_SIZE[0] // 2, SHIP_SIZE[1] // 2))
         self._image = image.convert_alpha()
@@ -204,8 +204,8 @@ class SpaceInvaders(Game):
         self.bombs = [b for b in self.bombs if b.is_alive_after_update(self.dt, self)]
         self.ufos = [u for u in self.ufos if u.is_alive_after_update(self.dt, self)]
         self.explosions = [e for e in self.explosions if e.is_alive_after_update(self.dt)]
-        if not self.ship.alive and self.lifes > 0 and len(self.explosions) == 0:
-            self.lifes -= 1
+        if not self.ship.alive and self.lives > 0 and len(self.explosions) == 0:
+            self.lives -= 1
             self.ship.alive = True
             self.ship.position = (WIDTH // 2, HEIGHT - self.ship.get_rect().height // 2)
         if len(self.ufos) == 0:
@@ -219,7 +219,7 @@ class SpaceInvaders(Game):
         self.screen.fill(BLACK)
         if self.ship.alive:
             self.ship.draw(self.screen)
-        elif self.lifes == 0:
+        elif self.lives == 0:
             font = pygame.font.Font(None, 72)
             text = font.render("Game Over", True, WHITE)
             text_rect = text.get_rect(center=(WIDTH // 2, HEIGHT // 2))
@@ -234,8 +234,8 @@ class SpaceInvaders(Game):
             explosion.draw(self.screen)
         for bonus in self.bonus_particles:
             bonus.draw(self.screen)
-        for remaing_lifes in range(self.lifes):
-            self.screen.blit(self._image, (remaing_lifes * (self._image.get_width()+10) + 10, 10))
+        for remaining_lives in range(self.lives):
+            self.screen.blit(self._image, (remaining_lives * (self._image.get_width()+10) + 10, 10))
         font = pygame.font.Font(None, 32)
         text = font.render(f"{self.score:05}", True, WHITE)
         text_rect = text.get_rect(center=(WIDTH-50, 20))
